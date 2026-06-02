@@ -23,11 +23,13 @@ services:
       - APP_ENV=production
       - PORT=8090
       - DATABASE_URL=postgresql+psycopg://adapt:adapt@postgres:5432/adapt
-      - REDIS_URL=redis://redis:6379/0
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
       - SESSION_SECRET=${SESSION_SECRET:-change-me-in-production}
       - ML_URL=http://ml:8081
       - ML_API_KEY=${ML_API_KEY:-}
       - UPLOAD_DIR=/app/data/uploads
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./data:/app/data
     depends_on:
@@ -51,11 +53,13 @@ services:
     environment:
       - APP_ENV=production
       - DATABASE_URL=postgresql+psycopg://adapt:adapt@postgres:5432/adapt
-      - REDIS_URL=redis://redis:6379/0
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
       - SESSION_SECRET=${SESSION_SECRET:-change-me-in-production}
       - ML_URL=http://ml:8081
       - ML_API_KEY=${ML_API_KEY:-}
       - UPLOAD_DIR=/app/data/uploads
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./data:/app/data
     depends_on:
@@ -93,8 +97,6 @@ services:
 
   redis:
     image: redis:7-alpine
-    ports:
-      - "6379:6379"
     volumes:
       - redisdata:/data
     healthcheck:
