@@ -138,14 +138,6 @@ docker compose up -d --build
 docker compose down
 ```
 
-Если на сервере уже запущен внешний Redis, можно переиспользовать его без запуска отдельного контейнера, указав:
-
-```env
-REDIS_URL=redis://host.docker.internal:6379/0
-```
-
-На Linux этот адрес уже проброшен через `extra_hosts`, поэтому контейнеры смогут достучаться до Redis на хосте.
-
 ## Развёртывание через Nginx
 
 В папке `deployment/` лежит готовый конфиг `deployment/nginx.conf` для reverse proxy на backend.
