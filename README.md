@@ -111,6 +111,18 @@ python -m worker.runner
 
 Для полного стека (backend + worker + ML reference + PostgreSQL + Redis):
 
+Перед запуском создайте `.env` по образцу `.env.example`. Для продакшена важно задать:
+
+- `PORT` — внешний порт, который будет опубликован на хосте;
+- `ML_URL` — адрес ML-сервиса, который будет использовать backend и worker.
+
+Пример для локального compose-стека:
+
+```env
+PORT=8093
+ML_URL=http://ml:8081
+```
+
 ```bash
 docker compose up -d --build
 ```
@@ -198,12 +210,12 @@ sudo systemctl reload nginx
 - `DATABASE_URL` — строка подключения к БД;
 - `REDIS_URL` — Redis для очередей и realtime-обновлений;
 - `SESSION_SECRET` — секрет сессии;
-- `ML_URL` — адрес ML-сервиса;
+- `ML_URL` — адрес ML-сервиса; в Docker Compose задаётся через `.env`;
 - `ML_API_KEY` — ключ доступа к ML;
 - `ML_SCHEMA_VERSION` — версия схемы ML-контракта (`v1`);
 - `UPLOAD_DIR` — каталог для загруженных файлов;
 - `MAX_INFLIGHT_ML` — лимит параллельных ML-запросов;
-- `PORT` — порт backend-приложения.
+- `PORT` — внешний порт Docker/Compose, публикуемый на хосте.
 
 ## Тесты
 
